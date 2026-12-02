@@ -57,8 +57,8 @@ final class ApprovalRelay {
     // MARK: Request lifecycle
 
     private func pendingChanged(to approval: ApprovalInfo?) {
-        // Never publish demo approval cards to iCloud
-        if approval?.sessionId == "demo_session" { return }
+        // Never publish demo or onboarding cards to iCloud
+        if approval?.isPretend == true { return }
         let fingerprint = approval.map(Self.fingerprint)
         if let old = current, old.fingerprint != fingerprint {
             pollTask?.cancel()
@@ -123,6 +123,8 @@ final class ApprovalRelay {
             changeToken = nil
             return false
         } catch {
+            // The request was settled on the Mac meanwhile: its poll is cancelled, not failed.
+            if Task.isCancelled || (error as? CKError)?.code == .operationCancelled { return true }
             log("decision check failed: \(error.localizedDescription)")
             return false
         }

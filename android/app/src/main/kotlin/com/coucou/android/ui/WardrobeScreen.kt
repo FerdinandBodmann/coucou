@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -70,6 +71,15 @@ fun outfitLabelRes(id: String): Int = when (id) {
     "witchHat" -> R.string.outfit_witchHat
     "pumpkin" -> R.string.outfit_pumpkin
     "santaHat" -> R.string.outfit_santaHat
+    "headlamp" -> R.string.outfit_headlamp
+    "hardHat" -> R.string.outfit_hardHat
+    "monocle" -> R.string.outfit_monocle
+    "knightHelm" -> R.string.outfit_knightHelm
+    "deerstalker" -> R.string.outfit_deerstalker
+    "captainHat" -> R.string.outfit_captainHat
+    "headset" -> R.string.outfit_headset
+    "aviator" -> R.string.outfit_aviator
+    "gardenHat" -> R.string.outfit_gardenHat
     else -> R.string.outfit_bunnyEars
 }
 
@@ -175,7 +185,7 @@ private fun OutfitCell(label: String, chosen: Boolean, onClick: () -> Unit, icon
     val shape = RoundedCornerShape(Radii.PANEL.dp)
     val selectedText = stringResource(R.string.wardrobe_selected)
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(t.panel.c()).border(if (chosen) 2.dp else 1.dp, if (chosen) t.text.c() else t.line.c(), shape)
+        Modifier.fillMaxWidth().heightIn(min = Spacing.MIN_TOUCH.dp).clip(shape).background(t.panel.c()).border(if (chosen) 2.dp else 1.dp, if (chosen) t.text.c() else t.line.c(), shape)
             .clickable(role = Role.RadioButton, onClick = onClick)
             .semantics { selected = chosen; contentDescription = if (chosen) "$label, $selectedText" else label }
             .padding(vertical = 12.dp, horizontal = 4.dp),
